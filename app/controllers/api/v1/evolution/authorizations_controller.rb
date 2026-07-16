@@ -127,6 +127,7 @@ class Api::V1::Evolution::AuthorizationsController < Api::V1::BaseController
       'SEND_MESSAGE'           # Sent message events
     ]
 
+
     Rails.logger.info "Evolution v2: Configured webhook events: #{webhook_events.join(', ')}"
 
     request_body = {
@@ -348,6 +349,7 @@ class Api::V1::Evolution::AuthorizationsController < Api::V1::BaseController
       syncFullHistory: instance_settings['syncFullHistory'],
       readStatus: instance_settings['readStatus']
     }
+
 
     Rails.logger.info "[EVOLUTION] Setting instance configuration for #{instance_name}"
 
