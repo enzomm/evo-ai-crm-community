@@ -235,11 +235,12 @@ class Webhooks::WhatsappEventsJob < ApplicationJob
     schedule_evolution_avatar_fetch(channel, contact_inbox, phone_number)
 
     # Find or create conversation
-    conversation = contact_inbox.conversations.find_or_create_by!(
+    conversation = Conversation.find_or_create_by!(
       inbox_id: channel.inbox.id,
       contact_id: contact_inbox.contact_id,
       contact_inbox_id: contact_inbox.id
     )
+
 
     # Process messages for this conversation
     messages.each do |message_data|
