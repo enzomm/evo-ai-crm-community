@@ -14,13 +14,7 @@ Rails.application.configure do
   
   # Allow all hosts for MCP development
   config.hosts.clear
-  
-  # Allow CORS for MCP endpoints
-  config.action_dispatch.default_headers = {
-    'Access-Control-Allow-Origin' => '*',
-    'Access-Control-Allow-Methods' => 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers' => '*'
-  }
+
 
   # Enable/disable caching. By default caching is disabled.
   # Run rails dev:cache to toggle caching.

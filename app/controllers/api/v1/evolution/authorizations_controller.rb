@@ -123,6 +123,7 @@ class Api::V1::Evolution::AuthorizationsController < Api::V1::BaseController
       'MESSAGES_DELETE',       # Message deletions
       'MESSAGES_UPDATE',       # Message updates (read status, etc)
       'MESSAGES_UPSERT',       # New incoming messages
+      'MESSAGES_SET',          # Historical message sync (initial)
       'SEND_MESSAGE'           # Sent message events
     ]
 
@@ -344,6 +345,7 @@ class Api::V1::Evolution::AuthorizationsController < Api::V1::BaseController
       groupsIgnore: instance_settings['groupsIgnore'],
       alwaysOnline: instance_settings['alwaysOnline'],
       readMessages: instance_settings['readMessages'],
+      syncFullHistory: instance_settings['syncFullHistory'],
       readStatus: instance_settings['readStatus']
     }
 
